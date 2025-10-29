@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; img-src 'self' https://picsum.photos; script-src 'self'; style-src 'self' 'unsafe-inline'; object-src 'none'; frame-ancestors 'none';">
+  <meta http-equiv="X-Content-Type-Options" content="nosniff">
+  <meta http-equiv="X-Frame-Options" content="DENY">
+  <meta http-equiv="Referrer-Policy" content="no-referrer">
+  <meta http-equiv="Permissions-Policy" content="geolocation=(), microphone=(), camera=()">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DL Agency</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+    }
+
+    header {
+      background: #0d1b2a;
+      color: #fff;
+      padding: 20px 50px;
+      text-align: center;
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin-top: 10px;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    .hero {
+      /* Try local image first, fallback to picsum.photos if not found */
+      background:
+        url('assets/hero.jpg') no-repeat center center/cover,
+        url('https://picsum.photos/1200/400') no-repeat center center/cover;
+      color: #ff8a05;
+      text-align: center;
+      padding: 100px 20px;
+      position: relative;
+      /* Ensure text is readable */
+      background-blend-mode: overlay;
+      background-color: rgba(0,0,0,0.4);
+      color: #ff8a05;
+    }
+
+    .hero h1 {
+      font-size: 3rem;
+      margin-bottom: 10px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero p {
+      position: relative;
+      z-index: 1;
+    }
+
+    section {
+      padding: 50px 20px;
+      max-width: 1000px;
+      margin: auto;
+    }
+
+    .services {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .card {
+      flex: 1;
+      min-width: 250px;
+      background: #f4f4f4;
+      padding: 20px;
+      border-radius: 8px;
+      text-align: center;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      background: #0d1b2a;
+      color: white;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    input, textarea {
+      padding: 10px;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+    }
+
+    button {
+      padding: 10px;
+      background: #0d1b2a;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #1b263b;
+    }
+
+    /* Fade-in animation */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .animate-fade-in {
+      animation: fadeIn 2.5s ease forwards;
+      opacity: 0;
+    }
+
+    /* Accessibility: disable animation if user prefers reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      .animate-fade-in {
+        animation: none;
+        opacity: 1;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1 class="animate-fade-in">DL Agency</h1>
+    <nav>
+      <a href="#about" class="animate-fade-in">About</a>
+      <a href="#services" class="animate-fade-in">Services</a>
+      <a href="#contact" class="animate-fade-in">Contact</a>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <h1 class="animate-fade-in">Grow Your Business With Us</h1>
+    <h2><p class="animate-fade-in">Professional services tailored to your needs</p></h2>
+  </div>
+
+  <section id="about">
+    <h2 class="animate-fade-in">About Us</h2>
+    <p class="animate-fade-in">Welcome to Dawit and Leul Agency! We are committed to providing excellent solutions that help our clients succeed. Our team brings expertise and dedication to every project.</p>
+  </section>
+
+  <section id="services">
+    <h2 class="animate-fade-in">Our Services</h2>
+    <div class="services">
+      <div class="card">
+        <h3 class="animate-fade-in">Package 1</h3>
+        <button onclick="openService1()">Open</button>
+        <p class="animate-fade-in">High-quality solutions that meet your needs.</p>
+      </div>
+      <div class="card">
+        <h3 class="animate-fade-in">Package 2</h3>
+        <button onclick="openService2()">Open</button>
+        <p class="animate-fade-in">You have to pay 5 dollars more.</p>
+      </div>
+      <div class="card">
+        <h3 class="animate-fade-in">Package 3</h3>
+        <button onclick="openService3()">Open</button>
+        <p class="animate-fade-in">Support and growth opportunities for your business.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2 class="animate-fade-in">Contact Us</h2>
+    <form>
+      <input type="text" placeholder="Your Name" required>
+      <input type="email" placeholder="Your Email" required>
+      <textarea rows="5" placeholder="Your Message" required></textarea>
+      <button type="submit">Send</button>
+    </form>
+  </section>
+
+  <footer>
+    <p class="animate-fade-in">&copy; 2025 Dawit and Leul. All rights reserved.</p>
+  </footer>
+
+  <script>
+    function openService1() {
+      alert("Thank you for choosing Package 1! Payment: $2");
+    }
+
+    function openService2() {
+      alert("Package 2 requires an additional $5 payment.");
+    }
+
+    function openService3() {
+      alert("Welcome! Package 3 costs $10.");
+    }
+
+    document.querySelector("form").addEventListener("submit", function(e) {
+      e.preventDefault();
+      alert("Thank you! Your message has been received securely.");
+    });
+  </script>
+</body>
+</html>
